@@ -2,6 +2,7 @@ package alexandramanolache.CentUp.services;
 
 import alexandramanolache.CentUp.dto.UtenteDTO;
 import alexandramanolache.CentUp.entities.Utente;
+import alexandramanolache.CentUp.exception.EmailGiaEsistenteException;
 import alexandramanolache.CentUp.repository.UtenteRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,7 @@ public class UtenteService {
 
     public UtenteDTO registraUtente(Utente nuovoUtente) {
         if (utenteRepository.existsByEmail(nuovoUtente.getEmail())) {
-            throw new RuntimeException("Questa email è già stata registrata!");
+            throw new EmailGiaEsistenteException("L'indirizzo email " + nuovoUtente.getEmail() + " è già stata registrata.");
         }
 
         String passwordCifrata = passwordEncoder.encode(nuovoUtente.getPassword());
