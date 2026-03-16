@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Entity
 @Table(name = "utenti")
@@ -33,4 +34,7 @@ public class Utente {
 
     @Column(name = "saldo_salvadanaio")
     private BigDecimal saldoSalvadanaio = BigDecimal.ZERO;
+
+    @OneToMany(mappedBy = "utente", cascade = CascadeType.ALL)
+    private List<Obiettivo> obbiettivi;
 }

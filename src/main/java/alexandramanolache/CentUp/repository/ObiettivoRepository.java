@@ -1,0 +1,12 @@
+package alexandramanolache.CentUp.repository;
+
+import alexandramanolache.CentUp.entities.Obiettivo;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface ObiettivoRepository extends JpaRepository<Obiettivo, Long> {
+    List<Obiettivo> findByUtenteId(Long utenteId);
+}
