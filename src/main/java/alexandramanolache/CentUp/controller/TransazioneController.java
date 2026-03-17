@@ -10,7 +10,6 @@ import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/transazioni")
-@CrossOrigin(origins = {"http://localhost:5137"})
 public class TransazioneController {
     @Autowired
     private TransazioneService transazioneService;

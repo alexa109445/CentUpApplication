@@ -3,9 +3,10 @@ package alexandramanolache.CentUp.services;
 import alexandramanolache.CentUp.dto.TransazioniDTO;
 import alexandramanolache.CentUp.entities.MetodoPagamento;
 import alexandramanolache.CentUp.entities.Transazione;
-import alexandramanolache.CentUp.exception.ResourceNotFoundException;
+import alexandramanolache.CentUp.entities.Utente;
 import alexandramanolache.CentUp.repository.MetodoPagamentoRepository;
 import alexandramanolache.CentUp.repository.TransazioneRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -22,11 +23,12 @@ public class TransazioneService {
     @Autowired
     private MetodoPagamentoRepository metodoPagamentoRepository;
 
+    @Transactional
     public TransazioniDTO registraTransazione(Long metodoId, String descrizione, BigDecimal importo) {
 
         MetodoPagamento mp = metodoPagamentoRepository.findById(metodoId)
-                .orElseThrow(() -> new ResourceNotFoundException("Metodo di pagamento non trovato con ID: " + metodoId));
-        //calcolo arrotondamento
+                .orElseThrow(() -> new RuntimeException("Metodo di pagamento non trovato con ID: " + metodoId));
+
         BigDecimal importoArrotondato = importo.setScale(0, RoundingMode.CEILING);
         BigDecimal arrotondamento = importoArrotondato.subtract(importo);
 
@@ -37,12 +39,14 @@ public class TransazioneService {
         t.setDataTransazione(LocalDateTime.now());
         t.setMetodoPagamento(mp);
 
-        //aggiorno il saldo del salvadanio dell'utente
-        mp.getUtente().setSaldoSalvadanaio(mp.getUtente().getSaldoSalvadanaio().add(arrotondamento));
+        Utente utente = mp.getUtente();
+        if (utente.getSaldoSalvadanaio() == null) {
+            utente.setSaldoSalvadanaio(BigDecimal.ZERO);
+        }
+        utente.setSaldoSalvadanaio(utente.getSaldoSalvadanaio().add(arrotondamento));
 
         Transazione salvata = transazioneRepository.save(t);
 
-        // Converto in DTO per evitare cicli infiniti JSON
         TransazioniDTO dto = new TransazioniDTO();
         dto.setId(salvata.getId());
         dto.setDescrizione(salvata.getDescrizione());
