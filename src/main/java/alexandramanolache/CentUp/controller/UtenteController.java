@@ -1,5 +1,6 @@
 package alexandramanolache.CentUp.controller;
 
+import alexandramanolache.CentUp.dto.ImportoDTO;
 import alexandramanolache.CentUp.dto.UtenteDTO;
 import alexandramanolache.CentUp.entities.Utente;
 import alexandramanolache.CentUp.repository.UtenteRepository;
@@ -29,5 +30,24 @@ public class UtenteController {
     public Utente getUtente(@PathVariable("id") Long id) {
         return utenteRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Utente non trovato"));
+    }
+
+    @PutMapping("/{id}/aggiungi-saldo")
+    public ResponseEntity<Utente> aggiungiSaldo(@PathVariable("id") Long id, @RequestBody ImportoDTO payload) {
+        Utente utente = utenteRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Utente non trovato"));
+
+        java.math.BigDecimal saldoAttuale = utente.getSaldoSalvadanaio();
+
+        if (saldoAttuale == null) {
+            saldoAttuale = java.math.BigDecimal.ZERO;
+        }
+
+        java.math.BigDecimal importoDaAggiungere = java.math.BigDecimal.valueOf(payload.getImporto());
+
+        utente.setSaldoSalvadanaio(saldoAttuale.add(importoDaAggiungere));
+        utenteRepository.save(utente);
+
+        return new ResponseEntity<>(utente, HttpStatus.OK);
     }
 }
