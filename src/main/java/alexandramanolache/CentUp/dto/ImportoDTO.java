@@ -1,13 +1,15 @@
 package alexandramanolache.CentUp.dto;
 
-public class ImportoDTO {
-    private Double importo;
+import java.math.BigDecimal;
 
-    public Double getImporto() {
+public class ImportoDTO {
+    private BigDecimal importo;
+
+    public BigDecimal getImporto() {
         return importo;
     }
 
-    public void setImporto(Double importo) {
+    public void setImporto(BigDecimal importo) {
         this.importo = importo;
     }
 }

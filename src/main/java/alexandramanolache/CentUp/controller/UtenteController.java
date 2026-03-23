@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
+
 @RestController
 @RequestMapping("/api/utenti")
 public class UtenteController {
@@ -33,21 +35,10 @@ public class UtenteController {
     }
 
     @PutMapping("/{id}/aggiungi-saldo")
-    public ResponseEntity<Utente> aggiungiSaldo(@PathVariable("id") Long id, @RequestBody ImportoDTO payload) {
-        Utente utente = utenteRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Utente non trovato"));
-
-        java.math.BigDecimal saldoAttuale = utente.getSaldoSalvadanaio();
-
-        if (saldoAttuale == null) {
-            saldoAttuale = java.math.BigDecimal.ZERO;
-        }
-
-        java.math.BigDecimal importoDaAggiungere = java.math.BigDecimal.valueOf(payload.getImporto());
-
-        utente.setSaldoSalvadanaio(saldoAttuale.add(importoDaAggiungere));
-        utenteRepository.save(utente);
-
-        return new ResponseEntity<>(utente, HttpStatus.OK);
+    public Utente aggiungiSaldo(@PathVariable Long id, @RequestBody ImportoDTO payload) {
+        Utente utente = utenteRepository.findById(id).get();
+        BigDecimal nuovoSaldo = utente.getSaldoSalvadanaio().add(payload.getImporto());
+        utente.setSaldoSalvadanaio(nuovoSaldo);
+        return utenteRepository.save(utente);
     }
 }
