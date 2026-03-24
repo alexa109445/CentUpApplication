@@ -1,5 +1,6 @@
 package alexandramanolache.CentUp.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -14,6 +15,7 @@ public class Obiettivo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
     @Column(nullable = false)
     private String nome;
 
@@ -24,6 +26,7 @@ public class Obiettivo {
     private boolean raggiunto = false;
 
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "utente_id", nullable = false)
     private Utente utente;
 
