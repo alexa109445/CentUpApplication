@@ -7,6 +7,8 @@ import alexandramanolache.CentUp.repository.UtenteRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+
 @Service
 public class UtenteService {
     private final UtenteRepository utenteRepository;
@@ -53,5 +55,23 @@ public class UtenteService {
         dto.setObiettivoNome(utente.getObiettivoNome());
         dto.setObiettivoIcona(utente.getObiettivoIcona());
         return dto;
+    }
+
+    public UtenteDTO aggiornaObiettivo(Long idUtente, Double valore, String nome, String icona) {
+        Utente utente = utenteRepository.findById(idUtente).orElseThrow(() -> new RuntimeException("Utente non trovato"));
+
+        utente.setObiettivoValore(valore);
+        utente.setObiettivoNome(nome);
+        utente.setObiettivoIcona(icona);
+
+        Utente utenteAggiornato = utenteRepository.save(utente);
+        return mapToDTO(utenteAggiornato);
+    }
+
+    public UtenteDTO aggiornaSaldo(Long id, BigDecimal nuovoSaldo) {
+        Utente utente = utenteRepository.findById(id).orElseThrow(() -> new RuntimeException("Utente non trovato"));
+        utente.setSaldoSalvadanaio(nuovoSaldo);
+        Utente salvato = utenteRepository.save(utente);
+        return mapToDTO(salvato);
     }
 }

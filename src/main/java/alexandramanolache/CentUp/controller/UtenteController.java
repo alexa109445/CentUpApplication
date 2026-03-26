@@ -1,9 +1,6 @@
 package alexandramanolache.CentUp.controller;
 
-import alexandramanolache.CentUp.dto.ImportoDTO;
-import alexandramanolache.CentUp.dto.LoginDTO;
-import alexandramanolache.CentUp.dto.RegistrazioneDTO;
-import alexandramanolache.CentUp.dto.UtenteDTO;
+import alexandramanolache.CentUp.dto.*;
 import alexandramanolache.CentUp.entities.Utente;
 import alexandramanolache.CentUp.repository.CartaRepository;
 import alexandramanolache.CentUp.repository.UtenteRepository;
@@ -61,5 +58,15 @@ public class UtenteController {
         u.setNumeroDiTelefono(dati.getTelefono());
 
         return utenteService.registraUtente(u);
+    }
+
+    @PutMapping("/{id}/obiettivo")
+    public UtenteDTO aggiornaObiettivo(@PathVariable Long id, @RequestBody AggiornaObiettivoDTO payload) {
+        return utenteService.aggiornaObiettivo(id, payload.getObiettivoValore(), payload.getObiettivoNome(), payload.getObiettivoIcona());
+    }
+
+    @PutMapping("/{id}/saldo")
+    public UtenteDTO aggiornaSaldo(@PathVariable Long id, @RequestParam BigDecimal nuovoSaldo) {
+        return utenteService.aggiornaSaldo(id, nuovoSaldo);
     }
 }
