@@ -8,5 +8,5 @@ public class RegistrazioneDTO {
     private String password;
     private String nome;
     private String cognome;
-    private String numeroDiTelefono;
+    private String telefono;
 }

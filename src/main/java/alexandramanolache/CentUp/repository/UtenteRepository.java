@@ -19,5 +19,5 @@ public interface UtenteRepository extends JpaRepository<Utente, Long> {
     //verifico se un email esiste già nel DB
     boolean existsByEmail(String email);
 
-    Utente findByEmailAndPassword(String email, String password);
+   
 }

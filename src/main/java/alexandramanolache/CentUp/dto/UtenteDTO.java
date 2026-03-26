@@ -14,4 +14,7 @@ public class UtenteDTO {
     private String email;
     private String numeroDiTelefono;
     private BigDecimal saldoSalvadanaio;
+    private Double obiettivoValore;
+    private String obiettivoNome;
+    private String obiettivoIcona;
 }

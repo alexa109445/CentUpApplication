@@ -12,5 +12,6 @@ public class TransazioniDTO {
     private BigDecimal importo;
     private BigDecimal arrotondamento;
     private LocalDateTime dataTransazione;
+    private java.math.BigDecimal nuovoSaldoUtente;
 
 }

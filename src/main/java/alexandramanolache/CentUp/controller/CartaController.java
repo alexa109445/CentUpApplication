@@ -7,12 +7,18 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @CrossOrigin
+@RequestMapping("/api/carte")
 @RestController
 public class CartaController {
     private final CartaRepository cartaRepository;
 
     public CartaController(CartaRepository cartaRepository) {
         this.cartaRepository = cartaRepository;
+    }
+
+    @DeleteMapping("/{id}")
+    public void eliminaCarta(@PathVariable Long id) {
+        cartaRepository.deleteById(id);
     }
 
     @PostMapping

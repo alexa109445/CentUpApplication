@@ -1,6 +1,5 @@
 package alexandramanolache.CentUp.entities;
 
-
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -34,6 +33,15 @@ public class Utente {
 
     @Column(name = "saldo_salvadanaio")
     private BigDecimal saldoSalvadanaio = BigDecimal.ZERO;
+
+    @Column(name = "obiettivo_valore")
+    private Double obiettivoValore = 100.0;
+
+    @Column(name = "obiettivo_nome")
+    private String obiettivoNome = "Risparmio Generico";
+
+    @Column(name = "obiettivo_icona")
+    private String obiettivoIcona = "bi-piggy-bank-fill";
 
     @OneToMany(mappedBy = "utente", cascade = CascadeType.ALL)
     private List<Obiettivo> obbiettivi;

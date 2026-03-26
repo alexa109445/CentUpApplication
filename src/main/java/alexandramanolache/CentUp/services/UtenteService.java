@@ -22,21 +22,36 @@ public class UtenteService {
             throw new EmailGiaEsistenteException("L'indirizzo email " + nuovoUtente.getEmail() + " è già stata registrata.");
         }
 
-        String passwordCifrata = passwordEncoder.encode(nuovoUtente.getPassword());
-        nuovoUtente.setPassword(passwordCifrata);
+        nuovoUtente.setPassword(passwordEncoder.encode(nuovoUtente.getPassword()));
 
-        //se l'utente ha una email non registrata procedo a salvare l'utente nel DB
+        if (nuovoUtente.getObiettivoValore() == null) nuovoUtente.setObiettivoValore(100.0);
+        if (nuovoUtente.getObiettivoNome() == null) nuovoUtente.setObiettivoNome("Risparmio Generico");
+        if (nuovoUtente.getObiettivoIcona() == null) nuovoUtente.setObiettivoIcona("bi-piggy-bank-fill");
+
         Utente utenteSalvato = utenteRepository.save(nuovoUtente);
+        return mapToDTO(utenteSalvato);
+    }
 
-        UtenteDTO pacchettoSicuro = new UtenteDTO();
-        pacchettoSicuro.setId(utenteSalvato.getId());
-        pacchettoSicuro.setNome(utenteSalvato.getNome());
-        pacchettoSicuro.setCognome(utenteSalvato.getCognome());
-        pacchettoSicuro.setEmail(utenteSalvato.getEmail());
-        pacchettoSicuro.setNumeroDiTelefono(utenteSalvato.getNumeroDiTelefono());
-        pacchettoSicuro.setNumeroDiTelefono(utenteSalvato.getNumeroDiTelefono());
-        pacchettoSicuro.setSaldoSalvadanaio(utenteSalvato.getSaldoSalvadanaio());
+    public UtenteDTO login(String email, String password) {
+        Utente utente = utenteRepository.findByEmail(email).orElse(null);
 
-        return pacchettoSicuro;
+        if (utente != null && passwordEncoder.matches(password, utente.getPassword())) {
+            return mapToDTO(utente);
+        }
+        return null;
+    }
+
+    private UtenteDTO mapToDTO(Utente utente) {
+        UtenteDTO dto = new UtenteDTO();
+        dto.setId(utente.getId());
+        dto.setNome(utente.getNome());
+        dto.setCognome(utente.getCognome());
+        dto.setEmail(utente.getEmail());
+        dto.setNumeroDiTelefono(utente.getNumeroDiTelefono());
+        dto.setSaldoSalvadanaio(utente.getSaldoSalvadanaio());
+        dto.setObiettivoValore(utente.getObiettivoValore());
+        dto.setObiettivoNome(utente.getObiettivoNome());
+        dto.setObiettivoIcona(utente.getObiettivoIcona());
+        return dto;
     }
 }
