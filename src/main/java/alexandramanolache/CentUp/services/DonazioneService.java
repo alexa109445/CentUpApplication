@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 
 @Service
 public class DonazioneService {
+
     @Autowired
     private UtenteRepository utenteRepository;
 
@@ -26,29 +27,21 @@ public class DonazioneService {
 
     @Transactional
     public String svuotaSalvadanaio(Long utenteId, Long enteId) {
-        //trovo l'utente e l'ente
-        Utente utente = utenteRepository.findById(enteId).get();
-        EnteBeneficenza ente = enteRepository.findById(enteId).get();
+        Utente utente = utenteRepository.findById(utenteId).orElseThrow();
+        EnteBeneficenza ente = enteRepository.findById(enteId).orElseThrow();
 
-        //salvo il saldo
         BigDecimal importo = utente.getSaldoSalvadanaio();
 
-        //controllo se ci sono i soldi
-        if (importo.doubleValue() <= 0) {
-            return "Errore: Il salvadanaio è vuoto!";
-        }
-        
         Donazione d = new Donazione();
         d.setImporto(importo);
         d.setDataDonazione(LocalDateTime.now());
         d.setUtente(utente);
         d.setEnte(ente);
-
         donazioneRepository.save(d);
 
-        //azzero il saldo dell'utente e salvo la modifica
         utente.setSaldoSalvadanaio(BigDecimal.ZERO);
         utenteRepository.save(utente);
+
         return "Donazione effettuata!";
     }
 }

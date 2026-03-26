@@ -3,7 +3,9 @@ package alexandramanolache.CentUp.services;
 import alexandramanolache.CentUp.dto.UtenteDTO;
 import alexandramanolache.CentUp.entities.Utente;
 import alexandramanolache.CentUp.exception.EmailGiaEsistenteException;
+import alexandramanolache.CentUp.repository.TransazioneRepository;
 import alexandramanolache.CentUp.repository.UtenteRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +15,8 @@ import java.math.BigDecimal;
 public class UtenteService {
     private final UtenteRepository utenteRepository;
     private final PasswordEncoder passwordEncoder;
+    @Autowired
+    private TransazioneRepository transazioneRepository;
 
     public UtenteService(UtenteRepository utenteRepository, PasswordEncoder passwordEncoder) {
         this.utenteRepository = utenteRepository;
@@ -74,4 +78,5 @@ public class UtenteService {
         Utente salvato = utenteRepository.save(utente);
         return mapToDTO(salvato);
     }
+
 }

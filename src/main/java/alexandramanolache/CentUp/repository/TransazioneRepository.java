@@ -8,6 +8,5 @@ import java.util.List;
 
 @Repository
 public interface TransazioneRepository extends JpaRepository<Transazione, Long> {
-    List<Transazione> findByMetodoPagamentoUtenteId(Long utenteId);
-
+    List<Transazione> findByMetodoPagamentoUtenteIdOrderByIdDesc(Long utenteId);
 }

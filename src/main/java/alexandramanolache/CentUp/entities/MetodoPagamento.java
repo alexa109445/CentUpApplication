@@ -3,6 +3,8 @@ package alexandramanolache.CentUp.entities;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "metodi_pagamento")
 @Data
@@ -25,6 +27,8 @@ public class MetodoPagamento {
     @ManyToOne
     @JoinColumn(name = "utente_id, nullable= false")
     private Utente utente;
+
+    private BigDecimal saldo = BigDecimal.ZERO;
 
 
 }

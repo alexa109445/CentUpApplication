@@ -8,6 +8,7 @@ import alexandramanolache.CentUp.repository.UtenteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -42,5 +43,34 @@ public class MetodoPagamentoService {
 
     public List<MetodoPagamento> getMetodiByUtente(Long utenteId) {
         return repository.findByUtenteId(utenteId);
+    }
+
+    public void trasferisciSuCarta(Long utenteId, String numeroCarta) {
+        Utente utente = utenteRepository.findById(utenteId).orElseThrow();
+        BigDecimal importoDaTrasferire = utente.getSaldoSalvadanaio();
+
+        if (importoDaTrasferire != null && importoDaTrasferire.compareTo(BigDecimal.ZERO) > 0) {
+            MetodoPagamento cartaTrovata = null;
+
+            for (MetodoPagamento carta : utente.getMetodiPagamento()) {
+                if (carta.getUltimeQuattroCifre().equals(numeroCarta)) {
+                    cartaTrovata = carta;
+                    break;
+                }
+            }
+
+            if (cartaTrovata == null) {
+                cartaTrovata = utente.getMetodiPagamento().get(0);
+            }
+
+            if (cartaTrovata.getSaldo() == null) {
+                cartaTrovata.setSaldo(BigDecimal.ZERO);
+            }
+
+            cartaTrovata.setSaldo(cartaTrovata.getSaldo().add(importoDaTrasferire));
+            utente.setSaldoSalvadanaio(BigDecimal.ZERO);
+
+            utenteRepository.save(utente);
+        }
     }
 }

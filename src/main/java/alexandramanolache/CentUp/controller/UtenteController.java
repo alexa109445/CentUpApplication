@@ -69,4 +69,5 @@ public class UtenteController {
     public UtenteDTO aggiornaSaldo(@PathVariable Long id, @RequestParam BigDecimal nuovoSaldo) {
         return utenteService.aggiornaSaldo(id, nuovoSaldo);
     }
+    
 }

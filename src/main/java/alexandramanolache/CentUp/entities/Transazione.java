@@ -1,5 +1,6 @@
 package alexandramanolache.CentUp.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -21,5 +22,6 @@ public class Transazione {
 
     @ManyToOne
     @JoinColumn(name = "metodo_pagamento_id")
+    @JsonIgnoreProperties({"utente", "transazioni"})
     private MetodoPagamento metodoPagamento;
 }

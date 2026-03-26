@@ -21,8 +21,8 @@ public class TransazioneController {
     private TransazioneRepository transazioneRepository;
 
     @GetMapping("/utente/{utenteId}")
-    public List<Transazione> getTransazioniUtente(@PathVariable Long utenteId) {
-        return transazioneRepository.findByMetodoPagamentoUtenteId(utenteId);
+    public List<Transazione> getCronologia(@PathVariable Long utenteId) {
+        return transazioneRepository.findByMetodoPagamentoUtenteIdOrderByIdDesc(utenteId);
     }
 
     @PostMapping("/{metodoId}")
