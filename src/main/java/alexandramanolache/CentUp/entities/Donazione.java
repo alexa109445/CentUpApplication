@@ -1,5 +1,6 @@
 package alexandramanolache.CentUp.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -18,6 +19,7 @@ public class Donazione {
     private LocalDateTime dataDonazione;
 
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "utente_id")
     private Utente utente;
 
