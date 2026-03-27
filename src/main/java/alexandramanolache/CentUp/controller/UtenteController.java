@@ -2,7 +2,6 @@ package alexandramanolache.CentUp.controller;
 
 import alexandramanolache.CentUp.dto.*;
 import alexandramanolache.CentUp.entities.Utente;
-import alexandramanolache.CentUp.repository.CartaRepository;
 import alexandramanolache.CentUp.repository.UtenteRepository;
 import alexandramanolache.CentUp.services.UtenteService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,9 +18,6 @@ public class UtenteController {
 
     @Autowired
     private UtenteRepository utenteRepository;
-
-    @Autowired
-    private CartaRepository cartaRepository;
 
     @GetMapping("/{id}")
     public Utente getUtente(@PathVariable("id") Long id) {
