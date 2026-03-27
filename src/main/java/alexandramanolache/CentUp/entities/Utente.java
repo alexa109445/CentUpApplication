@@ -46,8 +46,8 @@ public class Utente {
     @OneToMany(mappedBy = "utente", cascade = CascadeType.ALL)
     private List<Obiettivo> obbiettivi;
 
-    @OneToMany(mappedBy = "utente", cascade = CascadeType.ALL)
-    private List<MetodoPagamento> metodiPagamento;
+    @OneToMany(mappedBy = "utente", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Donazione> donazioni;
 
 
 }

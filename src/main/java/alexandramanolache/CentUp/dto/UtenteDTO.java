@@ -18,3 +18,4 @@ public class UtenteDTO {
     private String obiettivoNome;
     private String obiettivoIcona;
 }
+

@@ -10,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/obiettivi")
-@CrossOrigin(origins = {"http://localhost:5137"})
+@CrossOrigin(origins = {"http://localhost:5173"})
 public class ObiettivoController {
     @Autowired
     private ObiettivoService obiettivoService;

@@ -31,7 +31,9 @@ public class UtenteController {
 
     @PutMapping("/{id}/aggiungi-saldo")
     public Utente aggiungiSaldo(@PathVariable Long id, @RequestBody ImportoDTO payload) {
-        Utente utente = utenteRepository.findById(id).get();
+        Utente utente = utenteRepository.findById(id).orElseThrow(() -> new RuntimeException("Utente non trovato"));
+
+
         BigDecimal nuovoSaldo = utente.getSaldoSalvadanaio().add(payload.getImporto());
         utente.setSaldoSalvadanaio(nuovoSaldo);
         return utenteRepository.save(utente);
@@ -69,5 +71,5 @@ public class UtenteController {
     public UtenteDTO aggiornaSaldo(@PathVariable Long id, @RequestParam BigDecimal nuovoSaldo) {
         return utenteService.aggiornaSaldo(id, nuovoSaldo);
     }
-    
+
 }
